@@ -6,25 +6,14 @@ Instruções para agentes trabalhando neste repositório. Para o produto em si, 
 ## O projeto
 
 Gerenciador da lista de animes do AniList: client-side puro, sem backend, falando direto
-com a API GraphQL pública. Monorepo npm com uma origem única em TypeScript
-(`packages/core`) e uma interface Svelte 5 + Vite 7 (`apps/web`), de onde saem o site
-estático, o PWA e a imagem Docker.
+com a API GraphQL pública.
 
 Quatro escopos: **autenticação** sem segredo, **listar/organizar/filtrar**, **converter a
 escala de prioridade** e **snapshot/diff** contra uma lista de referência.
 
 ## Comandos
 
-```bash
-npm run dev            # vite na 5173
-npm run build          # core (tsc) + web (vite build) → apps/web/dist
-npm test               # vitest: core em node, web em jsdom
-npm run test:coverage   # com o threshold de 90% do core
-npm run test:e2e       # playwright
-npm run lint           # eslint .
-npm run typecheck      # tsc --noEmit + svelte-check
-npm run verify         # lint + typecheck + test:coverage + build — rode antes de commitar
-```
+Os scripts estão em `package.json`. Rode `npm run verify` antes de commitar.
 
 Nunca use `--no-verify`. O hook de pre-commit roda `eslint --fix` e `prettier --write`
 nos arquivos staged; ele reformatar seu markdown é esperado, não é conflito.
@@ -38,15 +27,9 @@ Sem DOM, sem I/O, sem globais de ambiente. Tudo que vem de fora — `fetch`, o r
 de forma determinística e o que vai permitir reusar o core num CLI Node e num build
 Capacitor sem tocar em nada.
 
-Três mecanismos guardam essa regra, e eles existem para ser respeitados, não contornados:
-
-1. **`no-restricted-globals` no `eslint.config.js`** proíbe `window`, `document`,
-   `localStorage`, `sessionStorage`, `navigator`, `location`, `alert` e `fetch` em
-   `packages/core/src/**`.
-2. **O projeto vitest do core roda em `environment: 'node'`**, sem jsdom. Qualquer acesso
-   a DOM que passe pelo linter estoura em tempo de teste.
-3. **`no-restricted-imports`** bloqueia importar `svelte`, `vite`, `ag-grid-*` ou
-   `@anilist-updater/web` de dentro do core.
+Três mecanismos guardam essa regra — `no-restricted-globals` e `no-restricted-imports` no
+`eslint.config.js`, e o projeto vitest do core rodando em `environment: 'node'`, sem
+jsdom. Eles existem para ser respeitados, não contornados.
 
 Se uma função do core parece precisar de DOM, a dependência está invertida: quem chama
 injeta.
