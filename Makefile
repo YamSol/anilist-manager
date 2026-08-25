@@ -8,6 +8,13 @@
 # sairia de sincronia com o CI — que chama `npm run verify` diretamente.
 #
 # No Windows, requer um make com shell POSIX (msys2, git-bash ou WSL).
+#
+# Se o `npm` do PATH for um shim de gerenciador de versão (mise, asdf, volta), ele pode
+# falhar quando o make o invoca pelo shell filho — no mise, `cannot find binary path`. O
+# shim resolve a versão a partir do processo que o chamou, e essa resolução não sobrevive
+# a msys2 e git-bash misturados no mesmo PATH. Aponte para o binário real, no shell:
+#
+#   make NPM="$(mise which npm)" install
 
 SHELL := /bin/sh
 .DEFAULT_GOAL := help

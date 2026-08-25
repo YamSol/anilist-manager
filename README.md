@@ -93,6 +93,15 @@ dependências quando os manifests mudam, então `make build` funciona em clone l
 Windows requer um `make` com shell POSIX (msys2, git-bash ou WSL) — os scripts npm
 continuam sendo o caminho sem pré-requisito.
 
+Se o `npm` do PATH for um shim de gerenciador de versão (mise, asdf, volta), ele pode
+falhar sob o make com um erro de resolução — no mise, `cannot find binary path`. O shim
+descobre a versão a partir do processo que o chamou, e isso não sobrevive a msys2 e
+git-bash misturados no mesmo PATH. Aponte para o binário real:
+
+```bash
+make NPM="$(mise which npm)" install
+```
+
 ---
 
 ## Obtendo as credenciais
