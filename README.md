@@ -85,6 +85,14 @@ O Vite sobe em <http://localhost:5173>.
 | `npm run typecheck`     | `tsc --noEmit` no core e `svelte-check` na web.                      |
 | `npm run verify`        | `lint` + `typecheck` + `test:coverage` + `build`. É o que o CI roda. |
 
+### Makefile
+
+O `Makefile` da raiz é um atalho para os mesmos scripts, mais os comandos de container e
+de limpeza. `make` sozinho lista tudo; `make verify` é o que o CI roda. Ele instala as
+dependências quando os manifests mudam, então `make build` funciona em clone limpo. No
+Windows requer um `make` com shell POSIX (msys2, git-bash ou WSL) — os scripts npm
+continuam sendo o caminho sem pré-requisito.
+
 ---
 
 ## Obtendo as credenciais
