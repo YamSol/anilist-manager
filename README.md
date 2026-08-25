@@ -85,6 +85,23 @@ O Vite sobe em <http://localhost:5173>.
 | `npm run typecheck`     | `tsc --noEmit` no core e `svelte-check` na web.                      |
 | `npm run verify`        | `lint` + `typecheck` + `test:coverage` + `build`. É o que o CI roda. |
 
+### Makefile
+
+O `Makefile` da raiz é um atalho para os mesmos scripts, mais os comandos de container e
+de limpeza. `make` sozinho lista tudo; `make verify` é o que o CI roda. Ele instala as
+dependências quando os manifests mudam, então `make build` funciona em clone limpo. No
+Windows requer um `make` com shell POSIX (msys2, git-bash ou WSL) — os scripts npm
+continuam sendo o caminho sem pré-requisito.
+
+Se o `npm` do PATH for um shim de gerenciador de versão (mise, asdf, volta), ele pode
+falhar sob o make com um erro de resolução — no mise, `cannot find binary path`. O shim
+descobre a versão a partir do processo que o chamou, e isso não sobrevive a msys2 e
+git-bash misturados no mesmo PATH. Aponte para o binário real:
+
+```bash
+make NPM="$(mise which npm)" install
+```
+
 ---
 
 ## Obtendo as credenciais
